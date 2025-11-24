@@ -1,3 +1,3 @@
-module github.com/talhasaygili/sms-sender
+module sms-sender
 
 go 1.23.3
