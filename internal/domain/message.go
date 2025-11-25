@@ -12,7 +12,7 @@ const (
 
 type Message struct {
 	ID        int64         `db:"id"`
-	To        string        `db:"to"`
+	ToNumber  string        `db:"to_number"`
 	Content   string        `db:"content"`
 	Status    MessageStatus `db:"status"`
 	CreatedAt time.Time     `db:"created_at"`
