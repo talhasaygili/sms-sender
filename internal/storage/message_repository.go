@@ -1,12 +1,12 @@
 package storage
 
 import (
-	"sms-sender/internal/domain"
+	"sms-sender/internal/models"
 	"time"
 )
 
 type MessageRepository interface {
-	GetNextPendingMessages(limit int) ([]domain.Message, error)
-	UpdateMessageStatus(id int64, status domain.MessageStatus, sentAt time.Time) error
-	ListSentMessages() ([]domain.Message, error)
+	GetNextPendingMessages(limit int) ([]models.Message, error)
+	UpdateMessageStatus(id int64, status models.MessageStatus, sentAt time.Time) error
+	ListSentMessages() ([]models.Message, error)
 }

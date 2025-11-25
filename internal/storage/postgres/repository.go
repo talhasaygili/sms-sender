@@ -2,7 +2,7 @@ package postgres
 
 import (
 	"database/sql"
-	"sms-sender/internal/domain"
+	"sms-sender/internal/models"
 	"sms-sender/internal/storage"
 	"time"
 )
@@ -15,7 +15,7 @@ func NewPostgresMessageRepository(db *sql.DB) storage.MessageRepository {
 	return &PostgresMessageRepository{db: db}
 }
 
-func (r *PostgresMessageRepository) GetNextPendingMessages(limit int) ([]domain.Message, error) {
+func (r *PostgresMessageRepository) GetNextPendingMessages(limit int) ([]models.Message, error) {
 
 	query := `SELECT id, to_number, content, status, created_at, sent_at
 			  FROM messages
@@ -30,9 +30,9 @@ func (r *PostgresMessageRepository) GetNextPendingMessages(limit int) ([]domain.
 
 	defer messages.Close()
 
-	var result []domain.Message
+	var result []models.Message
 	for messages.Next() {
-		var msg domain.Message
+		var msg models.Message
 		err := messages.Scan(&msg.ID, &msg.ToNumber, &msg.Content, &msg.Status, &msg.CreatedAt, &msg.SentAt)
 
 		if err != nil {
@@ -45,7 +45,7 @@ func (r *PostgresMessageRepository) GetNextPendingMessages(limit int) ([]domain.
 	return result, nil
 }
 
-func (r *PostgresMessageRepository) UpdateMessageStatus(id int64, status domain.MessageStatus, sentAt time.Time) error {
+func (r *PostgresMessageRepository) UpdateMessageStatus(id int64, status models.MessageStatus, sentAt time.Time) error {
 	query := `UPDATE messages
 			  SET status = $1, sent_at = $2
 			  WHERE id = $3`
@@ -55,7 +55,7 @@ func (r *PostgresMessageRepository) UpdateMessageStatus(id int64, status domain.
 	return err
 }
 
-func (r *PostgresMessageRepository) ListSentMessages() ([]domain.Message, error) {
+func (r *PostgresMessageRepository) ListSentMessages() ([]models.Message, error) {
 	query := `SELECT id, to_number, content, status, created_at, sent_at
 			  FROM messages
 			  WHERE status = 'sent'
@@ -67,9 +67,9 @@ func (r *PostgresMessageRepository) ListSentMessages() ([]domain.Message, error)
 	}
 	defer rows.Close()
 
-	var messages []domain.Message
+	var messages []models.Message
 	for rows.Next() {
-		var msg domain.Message
+		var msg models.Message
 		err := rows.Scan(&msg.ID, &msg.ToNumber, &msg.Content, &msg.Status, &msg.CreatedAt, &msg.SentAt)
 		if err != nil {
 			return nil, err
